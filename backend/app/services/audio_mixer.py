@@ -39,10 +39,11 @@ class AudioMixer:
             return output_mixed_path
 
         # Mixing mode: original (ducked) + dubbed narration
+        # Note: normalize=0 prevents amix from automatically cutting speech volume in half
         filter_complex = (
             f"[0:a]volume={original_gain:.2f}[orig];"
             f"[1:a]volume={dubbed_gain:.2f}[dub];"
-            f"[orig][dub]amix=inputs=2:duration=first:dropout_transition=0[mixed];"
+            f"[orig][dub]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[mixed];"
             f"[mixed]alimiter=limit=0.95[out]"
         )
 
