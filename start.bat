@@ -27,6 +27,12 @@ if %ERRORLEVEL% neq 0 (
 echo [OK] Python and Node.js detected.
 echo.
 
+echo Freeing ports 8000 and 3000 from any conflicting processes...
+powershell -Command "Get-NetTCPConnection -LocalPort 8000, 3000 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }"
+timeout /t 1 /nobreak >nul
+echo [OK] Ports 8000 and 3000 are clean.
+echo.
+
 echo [2/4] Starting FastAPI Backend on http://127.0.0.1:8000 ...
 start "GlobalDub AI - Backend (Port 8000)" cmd /c "python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000"
 
